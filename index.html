@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scania Trucks</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: #111;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    /* Logo */
+    #logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    #logo img {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    #logo:hover {
+      color: #ffcc00;
+      transform: scale(1.05);
+    }
+
+    #logo:hover img {
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      gap: 15px;
+    }
+
+    nav button {
+      background: transparent;
+      border: 2px solid #ffcc00;
+      color: #ffcc00;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    nav button:hover {
+      background: #ffcc00;
+      color: #111;
+      transform: translateY(-2px);
+    }
+
+    /* Landing Section */
+    .landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: url('Truck2.jpg') no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .landing::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 0;
+    }
+
+    .landing div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .landing h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+      animation: fadeInDown 1.2s ease;
+    }
+
+    .landing p {
+      font-size: 1.3rem;
+      color: #ffcc00;
+      max-width: 650px;
+      margin: auto;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #ffcc00;
+      color: #111;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      animation: fadeInUp 1.8s ease;
+    }
+
+    .cta-btn:hover {
+      background: #fff;
+      color: #111;
+      transform: scale(1.05);
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 50px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .about h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #111;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    /* Models Section */
+    .models {
+      background: #f5f5f5;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .models h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .model-cards {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      width: 280px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 15px;
+      font-size: 1.4rem;
+      color: #111;
+    }
+
+    .card p {
+      margin: 0 15px 20px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .page {
+      padding: 30px;
+      padding: auto;
+    }
+    .page img {
+      width: 100%;
+    }
+    .page h1 {
+      margin: 15px;
+    }
+    .page p {
+      margin: 25px 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+
+
+  </style>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="P1.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="scania-symbol.svg">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+ 
+  <!-- Header -->
+  <header>
+    <a href="#" id="logo">
+      <img src="scania-symbol.svg" alt="Scania Logo">
+      Scania Trucks
+    </a>
+    <nav>
+      <button><i class="fa fa-sign-in-alt"></i> Log In</button>
+      <button><i class="fa fa-user-plus"></i> Sign Up</button>
+    </nav>
+  </header>
+
+  <!-- Landing Section -->
+  <div class="landing">
+    <div>
+      <h1>Power Meets Performance</h1>
+      <p>Explore the next generation of Scania trucks, built for strength, efficiency, and innovation on every road.</p>
+      <a href="#models" class="cta-btn">Explore Models</a>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About Scania</h2>
+    <p>
+      Scania has been shaping the future of transport for over a century. 
+      Our trucks combine durability, fuel efficiency, and driver comfort 
+      to ensure your business moves forward with confidence and style.
+    </p>
+  </section>
+
+  <!-- Models Section -->
+  <section class="models" id="models">
+    <h2>Our Models</h2>
+    <div class="model-cards">
+      <div class="card">
+        <img src="Scania R series.jpg" alt="Scania R-series">
+        <h3>Scania R-series</h3>
+        <p>Unmatched power, designed for long-haul efficiency and driver comfort.</p>
+      </div>
+      <div class="card">
+        <img src="scania s series.jpg" alt="Scania S-series">
+        <h3>Scania S-series</h3>
+        <p>Premium design with advanced technology for ultimate performance.</p>
+      </div>
+      <div class="card">
+        <img src="Scania G Series.jpg" alt="Scania G-series">
+        <h3>Scania G-series</h3>
+        <p>Reliable and versatile, perfect for regional and construction tasks.</p>
+      </div>
+      <div class="card">
+        <img src="Scania L-series.jpg" alt="Scania L-series">
+        <h3>Scania L-series</h3>
+        <p>A range of trucks designed for urban operations.</p>
+      </div>
+      <div class="card">
+        <img src="Scania P series.webp" alt="Scania P-series">
+        <h3>Scania P-series</h3>
+        <p>Offers lightweight, maneuverable, and fuel-efficient configurations</p>
+      </div>
+      <div class="card">
+        <img src="Scania Xt.jpg" alt="Scania XT">
+        <h3>Scania XT </h3>
+        <p>Specifically designed for construction and infrastructure projects, featuring enhanced durability</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page">
+    <div>
+      <img src="join-scania-22060-035.jpeg" alt="">
+      <h1>We drive real change</h1>
+      <p>With some 58,000 employees in more than 100 countries,  Scania is a truly global player. At Scania you’ll be part of a company with over 130-year track record of innovation, as we continue on our ambitious journey to drive the shift towards sustainable transport.</p>
+      <a href="" class="cta-btn">Join the Scania team</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Scania Trucks | All Rights Reserved</p>
+    <p>Follow us on 
+      <i class="fab fa-facebook"></i> 
+      <i class="fab fa-twitter"></i> 
+      <i class="fab fa-instagram"></i>
+    </p>
+  </footer>
+
+</body>
+</html>
+
+</body>
+</html>
